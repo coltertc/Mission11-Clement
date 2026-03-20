@@ -1,0 +1,6 @@
+@Mission11_Clement.API_HostAddress = http://localhost:5216
+
+GET {{Mission11_Clement.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
