@@ -1,3 +1,4 @@
+// REST endpoints for the bookstore SPA: paged book list, optional category filter, category list.
 using Microsoft.AspNetCore.Mvc;
 using Mission11_Clement.API.Data;
 
@@ -14,11 +15,23 @@ public class BooksController : ControllerBase
         _bookstoreContext = bookstoreContext;
     }
 
+    // GET .../Books/AllBooks?pageSize=&pageNum=&sortOrder=&categories=&categories=
     [HttpGet("AllBooks")]
-    public IActionResult GetBooks(int pageSize = 5, int pageNum = 1, string sortOrder = "asc")
+    public IActionResult GetBooks(
+        int pageSize = 5,
+        int pageNum = 1,
+        string sortOrder = "asc",
+        [FromQuery] List<string>? categories = null
+    )
     {
-        // Build one query that can be sorted and paged.
+        // Build one query that can be sorted, filtered, and paged.
         var query = _bookstoreContext.Books.AsQueryable();
+
+        if (categories is not null && categories.Any())
+        {
+            // Filter by selected categories (supports multiple query params like ?categories=A&categories=B).
+            query = query.Where(b => categories.Contains(b.Category));
+        }
 
         // Sort by title (default A-Z, optional Z-A).
         query = sortOrder.ToLower() == "desc"
@@ -39,5 +52,18 @@ public class BooksController : ControllerBase
             TotalNumBooks = totalNumBooks,
             Books = books
         });
+    }
+
+    // Distinct categories for the sidebar checkboxes (sorted A–Z).
+    [HttpGet("GetBookCategories")]
+    public IActionResult GetBookCategories()
+    {
+        var categories = _bookstoreContext.Books
+            .Select(b => b.Category)
+            .Distinct()
+            .OrderBy(c => c)
+            .ToList();
+
+        return Ok(categories);
     }
 }

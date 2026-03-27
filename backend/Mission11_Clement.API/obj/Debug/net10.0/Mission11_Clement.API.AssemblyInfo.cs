@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Mission11_Clement.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b7f4e5161615c60502d4b53321477b27cf0ac73")]
 [assembly: System.Reflection.AssemblyProductAttribute("Mission11_Clement.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Mission11_Clement.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

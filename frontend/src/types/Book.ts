@@ -1,3 +1,4 @@
+// Shape of a book row returned by the API (JSON uses camelCase from ASP.NET).
 export interface Book {
   bookId: number;
   title: string;

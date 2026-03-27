@@ -2509,11 +2509,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_11\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
+      "projectUniqueName": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_12\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
       "projectName": "Mission11_Clement.API",
-      "projectPath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_11\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
+      "projectPath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_12\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
       "packagesPath": "C:\\Users\\coltc\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_11\\Mission11_Clement\\backend\\Mission11_Clement.API\\obj\\",
+      "outputPath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_12\\Mission11_Clement\\backend\\Mission11_Clement.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

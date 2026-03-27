@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "YbVFGKBDx1g=",
+  "dgSpecHash": "KjeWyOlcGJU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_11\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
+  "projectFilePath": "C:\\Users\\coltc\\OneDrive\\Documents\\IS413\\Mission_12\\Mission11_Clement\\backend\\Mission11_Clement.API\\Mission11_Clement.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\coltc\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\coltc\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.2\\microsoft.aspnetcore.openapi.10.0.2.nupkg.sha512",

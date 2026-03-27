@@ -1,3 +1,4 @@
+// Vite entry: mounts React and loads global styles (including Bootstrap CSS).
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
