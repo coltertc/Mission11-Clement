@@ -1,11 +1,9 @@
 // Books REST client: all fetches go to /Books/... on the API.
-// Local dev: default base is https://localhost:5000 (same as before).
-// Azure: set VITE_API_BASE_URL when you run `npm run build`.
+// Deployed backend (change to https://localhost:5000 when running the API locally).
 import type { Book } from '../types/Book';
 
 const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
-  'https://localhost:5000';
+  'https://bookstore-clem-backend-hzbxexf9f9f6h0fr.francecentral-01.azurewebsites.net';
 
 const BOOKS_PREFIX = `${API_BASE}/Books`;
 

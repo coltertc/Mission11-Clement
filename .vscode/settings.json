@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/989a18fa-bebd-4377-bd6c-d4a04c8cf7c7/resourceGroups/appsvc_windows_francecentral/providers/Microsoft.Web/sites/Bookstore-Clem-Backend",
+    "appService.deploySubpath": "backend\\Mission11_Clement.API\\publish"
+}
