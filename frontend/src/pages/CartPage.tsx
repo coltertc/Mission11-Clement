@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
-// #notcoveredinthevideos — Bootstrap table with striped rows: `table` + `table-striped` + `table-bordered`.
+// Bootstrap table with striped rows: `table` + `table-striped` + `table-bordered`.
 
 function CartPage() {
   const navigate = useNavigate();

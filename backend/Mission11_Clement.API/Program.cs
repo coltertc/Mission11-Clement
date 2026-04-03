@@ -1,4 +1,4 @@
-// API startup: EF Core (SQLite), CORS for the Vite dev server, controllers.
+// API startup: EF Core (SQLite), CORS (permissive so local Vite + hosted React both work), controllers.
 using Microsoft.EntityFrameworkCore;
 using Mission11_Clement.API.Data;
 
@@ -7,20 +7,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// SQLite file: place Bookstore.sqlite next to Mission11_Clement.API.csproj; it is copied to bin on build.
 builder.Services.AddDbContext<BookstoreContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("BookstoreConnection")));
 
-// Browser calls from the React app must match an allowed origin (include common Vite ports).
+// Allow SPA origins in dev and any origin when deployed (Azure Static Web App + API), matching WaterProject.
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(
         name: "Frontend",
         policy =>
-            policy.WithOrigins(
-                "http://localhost:3000",
-                "http://localhost:3001",
-                "http://localhost:5173",
-                "http://localhost:5174")
+            policy.AllowAnyOrigin()
                 .AllowAnyHeader()
                 .AllowAnyMethod()
     );

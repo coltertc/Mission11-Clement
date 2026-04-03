@@ -23,7 +23,7 @@ public partial class BookstoreContext : DbContext
             entity.HasIndex(e => e.BookId, "IX_Books_BookID").IsUnique();
 
             // C# BookId / Isbn -> DB columns BookID / ISBN (case differs in SQLite).
-            entity.Property(e => e.BookId).HasColumnName("BookID");
+            entity.Property(e => e.BookId).HasColumnName("BookID").ValueGeneratedOnAdd();
             entity.Property(e => e.Isbn).HasColumnName("ISBN");
         });
 

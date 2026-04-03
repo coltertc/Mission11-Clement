@@ -1,0 +1,10 @@
+# Visual Studio / VS Code
+.vs/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

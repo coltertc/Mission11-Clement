@@ -1,21 +1,15 @@
 // Main bookstore page: loads paged books from the API, category filter, and add-to-cart flow.
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { Book } from './types/Book';
 import CategoryFilter from './components/CategoryFilter';
 import CartSummary from './components/CartSummary';
 import { useCart } from './context/CartContext';
+import { fetchBooks } from './api/BooksAPI';
 
 /**
  * Bootstrap: grid (`container`, `row`, `col-md-*`), cards, buttons, forms.
- * Two “not in videos” items (comments at top of `CartSummary.tsx` and `CartPage.tsx`):
- * badge cart count, striped bordered table on cart.
  */
-
-type ApiResponse = {
-  totalNumBooks: number;
-  books: Book[];
-};
 
 // Saved when user clicks Add to Cart so Continue Shopping can restore page/filter/sort.
 const CART_RETURN_STATE_KEY = 'mission11_cart_return_state_v1';
@@ -65,21 +59,18 @@ function BookList() {
   useEffect(() => {
     if (!restoreDone) return;
 
-    const fetchBooks = async () => {
-      const categoryParams = selectedCategories
-        .map((cat) => `categories=${encodeURIComponent(cat)}`)
-        .join('&');
-
-      const response = await fetch(
-        `https://localhost:5000/Books/AllBooks?pageSize=${pageSize}&pageNum=${pageNum}&sortOrder=${sortOrder}${selectedCategories.length ? `&${categoryParams}` : ''}`
+    const loadBooks = async () => {
+      const data = await fetchBooks(
+        pageSize,
+        pageNum,
+        sortOrder,
+        selectedCategories,
       );
-
-      const data: ApiResponse = await response.json();
       setBooks(data.books);
       setTotalItems(data.totalNumBooks);
     };
 
-    fetchBooks();
+    loadBooks();
   }, [restoreDone, pageSize, pageNum, sortOrder, selectedCategories]);
 
   const totalPages = Math.ceil(totalItems / pageSize);
@@ -87,9 +78,14 @@ function BookList() {
   return (
     <div className="container py-4">
       {/* Header: title + cart summary (item count and dollar total) */}
-      <div className="d-flex justify-content-between align-items-center mb-4 gap-3">
+      <div className="d-flex justify-content-between align-items-center mb-4 gap-3 flex-wrap">
         <h1 className="mb-0">Online Bookstore</h1>
-        <CartSummary />
+        <div className="d-flex align-items-center gap-2">
+          <Link to="/adminbooks" className="btn btn-outline-secondary btn-sm">
+            Admin
+          </Link>
+          <CartSummary />
+        </div>
       </div>
 
       {/* Sidebar: category checkboxes; main column: controls, book cards, pagination */}

@@ -2,6 +2,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import BookList from './BookList';
 import CartPage from './pages/CartPage';
+import AdminBooksPage from './pages/AdminBooksPage';
 import { CartProvider } from './context/CartContext';
 
 function App() {
@@ -11,6 +12,8 @@ function App() {
         <Routes>
           <Route path="/" element={<BookList />} />
           <Route path="/cart" element={<CartPage />} />
+          {/* Deep link /adminbooks: use public/routes.json on Azure so this hits the SPA. */}
+          <Route path="/adminbooks" element={<AdminBooksPage />} />
         </Routes>
       </BrowserRouter>
     </CartProvider>

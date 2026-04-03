@@ -1,5 +1,6 @@
 // Left-column filter: loads distinct categories from the API; parent handles paging reset.
 import { useEffect, useState } from 'react';
+import { fetchBookCategories } from '../api/BooksAPI';
 
 function CategoryFilter({
   selectedCategories,
@@ -12,13 +13,12 @@ function CategoryFilter({
 
   // Distinct category names once on mount (sidebar list).
   useEffect(() => {
-    const fetchCategories = async () => {
-      const response = await fetch('https://localhost:5000/Books/GetBookCategories');
-      const data = (await response.json()) as string[];
+    const loadCategories = async () => {
+      const data = await fetchBookCategories();
       setCategories(data);
     };
 
-    fetchCategories();
+    loadCategories();
   }, []);
 
   return (
